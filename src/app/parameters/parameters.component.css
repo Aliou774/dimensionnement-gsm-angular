@@ -1,0 +1,17 @@
+.panel {
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+input,
+select {
+  width: 100%;
+  padding: 6px;
+  margin-top: 5px;
+}

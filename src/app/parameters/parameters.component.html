@@ -1,0 +1,54 @@
+<div style="background:white; padding:35px; border-radius:18px; box-shadow:0 8px 25px rgba(0,0,0,0.1);">
+  <h3 style="color:#000080; font-size:1.8em; margin-top:0; border-bottom:3px solid #000080; padding-bottom:12px;">
+    <i class="fas fa-broadcast-tower"></i> Paramètres Radio GSM
+  </h3>
+
+  <label style="display:block; margin:25px 0 10px; font-weight:bold; color:#000080; font-size:1.1em;">
+    <i class="fas fa-globe"></i> Environnement
+  </label>
+  <select [(ngModel)]="environment" (change)="emitChange()" style="width:100%; padding:14px; border:1px solid #ccc; border-radius:10px; font-size:1.1em;">
+    <option value="urban">Urbain</option>
+    <option value="suburban">Suburbain</option>
+    <option value="rural">Rural</option>
+  </select>
+
+  <label style="display:block; margin:25px 0 10px; font-weight:bold; color:#000080; font-size:1.1em;">
+    <i class="fas fa-wave-square"></i> Fréquence (MHz)
+  </label>
+  <input type="number" [(ngModel)]="params.frequency" (input)="emitChange()" placeholder="ex: 900" style="width:100%; padding:14px; border:1px solid #ccc; border-radius:10px; font-size:1.1em;">
+
+  <label style="display:block; margin:25px 0 10px; font-weight:bold; color:#000080; font-size:1.1em;">
+    <i class="fas fa-tower-cell"></i> Hauteur antenne BTS - hb (m)
+  </label>
+  <input type="number" [(ngModel)]="params.hb" (input)="emitChange()" placeholder="ex: 30" style="width:100%; padding:14px; border:1px solid #ccc; border-radius:10px; font-size:1.1em;">
+
+  <label style="display:block; margin:25px 0 10px; font-weight:bold; color:#000080; font-size:1.1em;">
+    <i class="fas fa-mobile-alt"></i> Hauteur mobile - hm (m)
+  </label>
+  <input type="number" [(ngModel)]="params.hm" (input)="emitChange()" placeholder="ex: 1.5" style="width:100%; padding:14px; border:1px solid #ccc; border-radius:10px; font-size:1.1em;">
+
+  <label style="display:block; margin:25px 0 10px; font-weight:bold; color:#000080; font-size:1.1em;">
+    <i class="fas fa-bolt"></i> Puissance d'émission BTS (dBm)
+  </label>
+  <input type="number" [(ngModel)]="params.pBts" (input)="emitChange()" placeholder="ex: 39" style="width:100%; padding:14px; border:1px solid #ccc; border-radius:10px; font-size:1.1em;">
+
+  <label style="display:block; margin:25px 0 10px; font-weight:bold; color:#000080; font-size:1.1em;">
+    <i class="fas fa-chain-broken"></i> Perte feeder BTS (dB)
+  </label>
+  <input type="number" [(ngModel)]="params.feederLoss" (input)="emitChange()" placeholder="ex: 3" style="width:100%; padding:14px; border:1px solid #ccc; border-radius:10px; font-size:1.1em;">
+
+  <label style="display:block; margin:25px 0 10px; font-weight:bold; color:#000080; font-size:1.1em;">
+    <i class="fas fa-satellite-dish"></i> Gain antenne BTS (dBi)
+  </label>
+  <input type="number" [(ngModel)]="params.antennaGain" (input)="emitChange()" placeholder="ex: 14" style="width:100%; padding:14px; border:1px solid #ccc; border-radius:10px; font-size:1.1em;">
+
+  <label style="display:block; margin:25px 0 10px; font-weight:bold; color:#000080; font-size:1.1em;">
+    <i class="fas fa-exchange-alt"></i> Gain diversité (dB)
+  </label>
+  <input type="number" [(ngModel)]="params.diversityGain" (input)="emitChange()" placeholder="ex: 5" style="width:100%; padding:14px; border:1px solid #ccc; border-radius:10px; font-size:1.1em;">
+
+  <label style="display:block; margin:25px 0 10px; font-weight:bold; color:#000080; font-size:1.1em;">
+    <i class="fas fa-volume-down"></i> Sensibilité mobile (dBm)
+  </label>
+  <input type="number" [(ngModel)]="params.sensMs" (input)="emitChange()" placeholder="ex: -103" style="width:100%; padding:14px; border:1px solid #ccc; border-radius:10px; font-size:1.1em;">
+</div>

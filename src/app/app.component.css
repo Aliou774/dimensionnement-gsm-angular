@@ -1,0 +1,10 @@
+.layout {
+  display: flex;
+  gap: 20px;
+}
+app-parameters {
+  width: 300px;
+}
+app-map {
+  flex: 1; /* 👈 la carte prend tout l’espace restant */
+}

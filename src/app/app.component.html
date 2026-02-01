@@ -1,0 +1,34 @@
+<header style="background:white; color:#000080; padding:50px 20px; text-align:center; font-family:'Times New Roman', serif;">
+  <img src="https://i0.wp.com/esp.sn/wp-content/uploads/2015/03/logo_ucad_bleu.png" 
+       alt="Logo UCAD" 
+       style="height:120px; margin-bottom:20px;">
+  <h1 style="font-size:3em; margin:15px 0; color:#000080;">Ingénierie des Réseaux mobile</h1>
+  <hr style="border:1px solid #000080; width:70%; margin:30px auto;">
+  <p style="font-size:1.5em; margin:15px 0; color:#000080;">Année Académique 2025/2026</p>
+  <p style="font-size:1.4em; margin:10px 0; color:#000080;">DIC3 TR / M2 SRT / DGI / ESP / UCAD</p>
+  <div style="margin-top:60px;">
+    <p style="font-size:1.6em; margin:10px 0; color:#000080;"><strong>Dr Mangoné FALL</strong></p>
+    <p style="font-size:1.4em; margin:5px 0; color:#000080;">Enseignant Chercheur / DGI / ESP / UCAD</p>
+    <p style="font-size:1.3em; margin:10px 0; color:#000080;">mangone.fall&#64;esp.sn</p>
+  </div>
+</header>
+
+<div style="text-align:center; margin:30px;">
+  <button (click)="refreshPage()" style="padding:15px 40px; background:#003087; color:white; border:none; border-radius:10px; font-size:1.3em; cursor:pointer; margin-right:20px;">
+    <i class="fas fa-sync-alt"></i> Actualiser la page
+  </button>
+  <button (click)="generateReport()" style="padding:15px 40px; background:#003087; color:white; border:none; border-radius:10px; font-size:1.3em; cursor:pointer;">
+    <i class="fas fa-file-pdf"></i> Générer Rapport PDF
+  </button>
+</div>
+
+<div style="display:flex; gap:40px; padding:40px; max-width:1800px; margin:0 auto; background:#f8f9fa;">
+  <div style="width:450px; display:flex; flex-direction:column; gap:40px;">
+    <app-parameters (paramsChange)="onParamsChange($event)"></app-parameters>
+    <app-traffic (trafficChange)="onTrafficChange($event)"></app-traffic>
+  </div>
+
+  <div style="flex:1;">
+    <app-map [params]="params" [traffic]="traffic"></app-map>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<div style="background:white; padding:30px; border-radius:15px; box-shadow:0 6px 20px rgba(0,0,0,0.1);">
+  <h3 style="color:#000080; font-size:1.6em; margin-top:0; border-bottom:2px solid #000080; padding-bottom:10px;">
+    <i class="fas fa-chart-line"></i> Dimensionnement Trafic
+  </h3>
+
+  <label style="display:block; margin:20px 0 8px; font-weight:bold; color:#000080;">
+    <i class="fas fa-users"></i> Trafic total offert (Erlangs)
+  </label>
+  <input type="number" [(ngModel)]="erlangs" placeholder="ex: 1600" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:8px;">
+
+  <label style="display:block; margin:20px 0 8px; font-weight:bold; color:#000080;">
+    <i class="fas fa-map-marked-alt"></i> Surface à couvrir (km²)
+  </label>
+  <input type="number" [(ngModel)]="area" placeholder="ex: 500" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:8px;">
+
+  <label style="display:block; margin:20px 0 8px; font-weight:bold; color:#000080;">
+    <i class="fas fa-tachometer-alt"></i> Densité trafic (Erlangs/km²)
+  </label>
+  <input type="number" [(ngModel)]="density" placeholder="ex: 5" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:8px;">
+
+  <label style="display:block; margin:20px 0 8px; font-weight:bold; color:#000080;">
+    <i class="fas fa-exclamation-triangle"></i> GoS (%)
+  </label>
+  <input type="number" step="0.01" [(ngModel)]="gos" placeholder="ex: 0.01 pour 1%" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:8px;">
+
+  <label style="display:block; margin:20px 0 8px; font-weight:bold; color:#000080;">
+    <i class="fas fa-signal"></i> Nombre de fréquences disponibles
+  </label>
+  <input type="number" [(ngModel)]="numFreq" placeholder="ex: 63" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:8px;">
+
+  <label style="display:block; margin:20px 0 8px; font-weight:bold; color:#000080;">
+    <i class="fas fa-th"></i> Motif de réutilisation (cluster)
+  </label>
+  <input type="number" [(ngModel)]="reuse" placeholder="ex: 3, 7 ou 9" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:8px;">
+
+  <button (click)="calculate()" style="margin-top:30px; padding:15px; width:100%; background:#000080; color:white; border:none; border-radius:8px; font-size:1.2em; cursor:pointer;">
+    <i class="fas fa-calculator"></i> Calculer le Dimensionnement
+  </button>
+
+  @if (channels > 0) {
+    <div style="margin-top:30px; padding:20px; background:#e8f4fc; border-radius:10px;">
+      <h4 style="color:#000080; margin-top:0;"><i class="fas fa-check-circle"></i> Résultats Trafic</h4>
+      <p style="margin:10px 0;"><strong>Canaux TCH totaux :</strong> {{ channels }}</p>
+      <p style="margin:10px 0;"><strong>TRX totaux :</strong> {{ trx }}</p>
+      <p style="margin:10px 0;"><strong>Fréquences par cellule :</strong> {{ freqPerCell }}</p>
+    </div>
+  }
+</div>

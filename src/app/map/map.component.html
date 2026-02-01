@@ -1,0 +1,75 @@
+<div style="display:flex; flex-direction:column; height:100%;">
+  <div id="map" style="height:85vh; min-height:750px; border-radius:15px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.2);"></div>
+
+  <div style="margin-top:30px; padding:35px; background:white; border-radius:15px; box-shadow:0 8px 25px rgba(0,0,0,0.1);">
+    <h3 style="color:#000080; text-align:center; font-size:2em; margin-bottom:30px;">
+      <i class="fas fa-chart-pie"></i> Résultats du Dimensionnement
+    </h3>
+
+    @if (errorMessage) {
+      <div style="text-align:center; padding:30px; background:#ffebee; border-radius:12px; color:#c0392b; font-size:1.4em;">
+        <p><i class="fas fa-exclamation-triangle" style="font-size:2em;"></i></p>
+        <p><strong>Attention :</strong></p>
+        <p>{{ errorMessage }}</p>
+      </div>
+    } @else {
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:30px; text-align:center;">
+        <div style="padding:25px; background:#e3f2fd; border-radius:12px;">
+          <p style="margin:0; font-weight:bold; color:#000080; font-size:1.2em;">Rayon de couverture</p>
+          <span style="font-size:3em; color:#000080; font-weight:bold;">{{ radiusCoverageKm | number:'1.1-2' }} km</span>
+        </div>
+
+        <div style="padding:25px; background:#fff0e0; border-radius:12px;">
+          <p style="margin:0; font-weight:bold; color:#e67e22; font-size:1.2em;">Rayon limité par capacité</p>
+          <span style="font-size:3em; color:#e67e22; font-weight:bold;">{{ radiusCapacityKm | number:'1.1-2' }} km</span>
+        </div>
+
+        <div style="padding:25px; background:#e8f5e9; border-radius:12px;">
+          <p style="margin:0; font-weight:bold; color:#27ae60; font-size:1.2em;">Rayon réel de cellule</p>
+          <span style="font-size:3em; color:#27ae60; font-weight:bold;">{{ radiusRealKm | number:'1.1-2' }} km</span>
+        </div>
+
+        <div style="padding:25px; background:#ffebee; border-radius:12px;">
+          <p style="margin:0; font-weight:bold; color:#c0392b; font-size:1.2em;">Nombre de BTS nécessaires</p>
+          <span style="font-size:3em; color:#c0392b; font-weight:bold;">
+            {{ numBts === INFINITY ? 'Non calculable' : numBts }}
+          </span>
+        </div>
+      </div>
+
+      @if (numBts > 0 && numBts !== INFINITY) {
+        <div style="text-align:center; margin-top:30px;">
+          <button (click)="openBtsInput()" style="padding:15px 40px; background:#003087; color:white; border:none; border-radius:10px; font-size:1.3em; cursor:pointer;">
+            Placer les BTS ({{ btsMarkers.length }} / {{ numBts }} placées)
+          </button>
+        </div>
+      }
+    }
+
+    <p style="text-align:center; margin-top:40px; font-size:1.3em; color:#555; font-style:italic;">
+      Cliquez sur la carte pour placer une BTS ou utilisez le bouton ci-dessus pour saisie manuelle
+    </p>
+  </div>
+
+  @if (showBtsInput) {
+    <div style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; z-index:1000;">
+      <div style="background:white; padding:40px; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.3); width:400px;">
+        <h3 style="color:#000080; text-align:center;">Saisir Coordonnées BTS {{ btsMarkers.length + 1 }}/{{ numBts }}</h3>
+        <label style="display:block; margin:20px 0 10px; font-weight:bold;">Latitude</label>
+        <input type="number" step="0.000001" [(ngModel)]="latitude" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:8px;">
+
+        <label style="display:block; margin:20px 0 10px; font-weight:bold;">Longitude</label>
+        <input type="number" step="0.000001" [(ngModel)]="longitude" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:8px;">
+
+        <div style="text-align:center; margin-top:30px;">
+          <button (click)="placeBTSFromInput()" style="padding:12px 30px; background:#003087; color:white; border:none; border-radius:8px; margin-right:15px;">
+            OK
+          </button>
+          <button (click)="showBtsInput = false" style="padding:12px 30px; background:#c0392b; color:white; border:none; border-radius:8px;">
+            Annuler
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
